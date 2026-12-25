@@ -1,3 +1,15 @@
+// Sites supported by Freedium. "*.example.com" also matches "example.com" itself.
+const SUPPORTED_SITE_PATTERNS = [
+  '*://*.medium.com/*',
+  '*://*.nytimes.com/*', // includes The Athletic (nytimes.com/athletic/)
+  '*://*.theathletic.com/*', // old Athletic links, redirects to nytimes.com/athletic/
+  '*://*.washingtonpost.com/*',
+  '*://*.bloomberg.com/*',
+  '*://*.economist.com/*',
+  '*://*.ft.com/*',
+  '*://*.towardsdatascience.com/*',
+];
+
 const CONTEXT_MENU_CONTENTS = {
   /** @type {chrome.contextMenus.CreateProperties[]} */
   link: [
@@ -5,10 +17,7 @@ const CONTEXT_MENU_CONTENTS = {
       title: 'Open in Freedium',
       type: 'normal',
       id: 'freedium-link',
-      targetUrlPatterns: [
-        '*://*.medium.com/*',
-        '*://medium.com/*',
-      ],
+      targetUrlPatterns: SUPPORTED_SITE_PATTERNS,
     },
   ],
   /** @type {chrome.contextMenus.CreateProperties[]} */
@@ -17,10 +26,7 @@ const CONTEXT_MENU_CONTENTS = {
       title: 'Open in Freedium',
       type: 'normal',
       id: 'freedium-page',
-      documentUrlPatterns: [
-        '*://*.medium.com/*',
-        '*://medium.com/*',
-      ],
+      documentUrlPatterns: SUPPORTED_SITE_PATTERNS,
     },
   ],
 }
